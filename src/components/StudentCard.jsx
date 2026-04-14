@@ -1,4 +1,6 @@
 import styles from "./StudentCard.module.css";
+import { useContext } from "react";
+import SearchTermContext from "../context/searchTermContext.jsx";
 
 // Fonction pour surligner le texte correspondant
 const HighlightedText = ({ text, highlight }) => {
@@ -16,14 +18,15 @@ const HighlightedText = ({ text, highlight }) => {
           </mark>
         ) : (
           part
-        )
+        ),
       )}
     </span>
   );
 };
 
-const StudentCard = ({ student, onUpdateStudent, searchTerm }) => {
+const StudentCard = ({ student, onUpdateStudent }) => {
   const { nom, prenom, pathPhoto, competences } = student;
+  const { searchTerm } = useContext(SearchTermContext);
 
   const handleCompetenceClick = (competence) => {
     const updatedCompetences = competences.filter((c) => c !== competence);

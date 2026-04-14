@@ -1,7 +1,7 @@
 import React from "react";
 import StudentCard from "./StudentCard.jsx";
 
-const StudentList = ({ students, handleUpdateStudent, searchTerm }) => {
+const StudentList = ({ students, handleUpdateStudent }) => {
   return (
     <div className="student-list">
       {students.map((eleve) => (
@@ -9,7 +9,6 @@ const StudentList = ({ students, handleUpdateStudent, searchTerm }) => {
           key={eleve.id}
           student={eleve}
           onUpdateStudent={handleUpdateStudent}
-          searchTerm={searchTerm}
         />
       ))}
     </div>
